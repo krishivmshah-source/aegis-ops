@@ -1,0 +1,9 @@
+[package]
+name = "aegis-ops"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-Dependency Autonomous Incident, Quant-Telemetry & Mesh-Recovery Engine uniting Fixed-Point LOB, AST Build Forensics, Hybrid HNSW+BM25 RAG, Q4_AWQ Inference, GistDB MVCC, and RefDrop DNS/Git Erasure."
+license = "MIT"
+repository = "https://github.com/krishivmshah-source/aegis-ops"
+
+[dependencies]
