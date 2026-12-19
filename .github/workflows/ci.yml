@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-capstone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 6-Layer Rust Invariant Tests
+        run: cargo test --release
+      - name: Execute Live Canary Chaos Drill & Render SVG Trace
+        run: cargo run --release
+      - name: Run Python Control-Plane Multi-Region Chaos Suite
+        run: python3 python/aegis_chaos_orchestrator.py

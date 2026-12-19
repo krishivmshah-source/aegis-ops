@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="356" viewBox="0 0 880 356">
+<rect width="880" height="356" rx="12" fill="#060913" stroke="#1e293b" stroke-width="2"/>
+<text x="22" y="32" fill="#f8fafc" font-family="monospace" font-size="14.5" font-weight="bold">AEGIS-OPS :: 6-Layer Autonomous Incident &amp; Mesh-Recovery Trace (2592 us total)</text>
+<text x="22" y="54" fill="#64748b" font-family="monospace" font-size="11.5">Zero External Crates · Fixed-Point LOB -> Entropy Scrub/DAG -> Hybrid HNSW+BM25 -> Q4_AWQ -> MVCC -> DNS Peeling</text>
+  <rect x="18" y="74" width="844" height="36" rx="6" fill="#0f172a" stroke="#1e293b"/>
+<rect x="18" y="74" width="6" height="36" rx="3" fill="#38bdf8"/>
+<text x="36" y="96" fill="#38bdf8" font-family="monospace" font-size="12.5" font-weight="bold">1. Fixed-Point LOB & Anomaly</text>
+<text x="290" y="96" fill="#e2e8f0" font-family="monospace" font-size="11.5">25000 orders | p99 4960ns (45.1x) | CB=true</text>
+<text x="780" y="96" fill="#94a3b8" font-family="monospace" font-size="11.5">2346 us</text>
+  <rect x="18" y="118" width="844" height="36" rx="6" fill="#0f172a" stroke="#1e293b"/>
+<rect x="18" y="118" width="6" height="36" rx="3" fill="#f472b6"/>
+<text x="36" y="140" fill="#f472b6" font-family="monospace" font-size="12.5" font-weight="bold">2. Entropy Scrub & AST DAG</text>
+<text x="290" y="140" fill="#e2e8f0" font-family="monospace" font-size="11.5">2 secrets scrubbed | rule=ALPINE_GLIBC_ABI_MISMATCH (exit 127)</text>
+<text x="780" y="140" fill="#94a3b8" font-family="monospace" font-size="11.5">48 us</text>
+  <rect x="18" y="162" width="844" height="36" rx="6" fill="#0f172a" stroke="#1e293b"/>
+<rect x="18" y="162" width="6" height="36" rx="3" fill="#fbbf24"/>
+<text x="36" y="184" fill="#fbbf24" font-family="monospace" font-size="12.5" font-weight="bold">3. Hybrid HNSW + BM25+ RAG</text>
+<text x="290" y="184" fill="#e2e8f0" font-family="monospace" font-size="11.5">hit=RB-101-ABI-GLIBC-MUSL (RRF 0.0328) | CRC32 a01cd797</text>
+<text x="780" y="184" fill="#94a3b8" font-family="monospace" font-size="11.5">15 us</text>
+  <rect x="18" y="206" width="844" height="36" rx="6" fill="#0f172a" stroke="#1e293b"/>
+<rect x="18" y="206" width="6" height="36" rx="3" fill="#fb923c"/>
+<text x="36" y="228" fill="#fb923c" font-family="monospace" font-size="12.5" font-weight="bold">4. BareMetal Q4_AWQ Triage</text>
+<text x="290" y="228" fill="#e2e8f0" font-family="monospace" font-size="11.5">SEV-1 CRITICAL (78.6%) | SQNR 27.0dB vs 10.0dB Q4_0</text>
+<text x="780" y="228" fill="#94a3b8" font-family="monospace" font-size="11.5">19 us</text>
+  <rect x="18" y="250" width="844" height="36" rx="6" fill="#0f172a" stroke="#1e293b"/>
+<rect x="18" y="250" width="6" height="36" rx="3" fill="#a78bfa"/>
+<text x="36" y="272" fill="#a78bfa" font-family="monospace" font-size="12.5" font-weight="bold">5. GistDB Zero-Knowledge MVCC</text>
+<text x="290" y="272" fill="#e2e8f0" font-family="monospace" font-size="11.5">rev=2baa2ac8af96 | 12 zero-quota HTTP 304 hits | time-travel OK</text>
+<text x="780" y="272" fill="#94a3b8" font-family="monospace" font-size="11.5">117 us</text>
+  <rect x="18" y="294" width="844" height="36" rx="6" fill="#0f172a" stroke="#1e293b"/>
+<rect x="18" y="294" width="6" height="36" rx="3" fill="#34d399"/>
+<text x="36" y="316" fill="#34d399" font-family="monospace" font-size="12.5" font-weight="bold">6. RefDrop DNS/Git Erasure</text>
+<text x="290" y="316" fill="#e2e8f0" font-family="monospace" font-size="11.5">3/10 UDP pkts dropped -&gt; 100% ChaCha20-HMAC peeled</text>
+<text x="780" y="316" fill="#94a3b8" font-family="monospace" font-size="11.5">47 us</text>
+</svg>
